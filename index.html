@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Строительный магазин - Заказ материалов</title>
+    <link rel="stylesheet" href="StyleSheet.css">
+</head>
+<body>
+    <!-- Игра "Угадай число" -->
+    <div class="game-container">
+        <div class="game-section">
+            <h2>Игра "Угадай число"</h2>
+            <button id="startGameBtn">Начать игру</button>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <!-- Форма заказа строительных материалов -->
+        <div class="form-section">
+            <h2>Информация о заказе</h2>
+            <form id="productOrderForm" novalidate>
+                <div class="form-group">
+                    <label for="firstName">Имя:</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                    <div class="error" id="firstNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Фамилия:</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                    <div class="error" id="lastNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="XXX-XXX-XXX">
+                    <div class="error" id="phoneError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Адрес доставки:</label>
+                    <input type="text" id="address" name="address" required>
+                    <div class="error" id="addressError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryDate">Дата и время доставки:</label>
+                    <input type="date" id="deliveryDate" name="deliveryDate" required>
+                    <input type="time" id="deliveryTime" name="deliveryTime" required>
+                    <div class="error" id="dateError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="material">Строительный материал:</label>
+                    <select id="material" name="material" required>
+                        <option value="">Выберите материал</option>
+                        <option value="cement">Цемент</option>
+                        <option value="bricks">Кирпичи</option>
+                        <option value="sand">Песок</option>
+                        <option value="paint">Краска</option>
+                        <option value="boards">Доски</option>
+                        <option value="tiles">Плитка</option>
+                    </select>
+                    <div class="error" id="materialError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Количество (кг/шт):</label>
+                    <input type="number" id="quantity" name="quantity" min="1" max="1000" required>
+                    <div class="error" id="quantityError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="payment">Способ оплаты:</label>
+                    <select id="payment" name="payment" required>
+                        <option value="">Выберите способ оплаты</option>
+                        <option value="cash">Наличные</option>
+                        <option value="card">Карта</option>
+                        <option value="online">Онлайн</option>
+                    </select>
+                    <div class="error" id="paymentError"></div>
+                </div>
+                
+                <button type="submit" id="submitOrder">Отправить заказ</button>
+            </form>
+        </div>
+        
+        <!-- Сводка заказа -->
+        <div class="order-summary">
+            <h2>Сводка заказа</h2>
+            <div id="summaryContent">
+                Заполните форму для просмотра деталей заказа
+            </div>
+        </div>
+
+        <!-- Форма обратного звонка -->
+        <div class="form-section">
+            <h2>Заказ обратного звонка</h2>
+            <form id="callbackForm">
+                <div class="form-group">
+                    <label for="callbackName">Имя:</label>
+                    <input type="text" id="callbackName" name="callbackName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="callbackPhone">Телефон:</label>
+                    <input type="tel" id="callbackPhone" name="callbackPhone" required placeholder="XXX-XXX-XXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="callbackTime">Удобное время звонка:</label>
+                    <input type="time" id="callbackTime" name="callbackTime" required>
+                </div>
+                
+                <button type="submit" id="submitCallback">Заказать звонок</button>
+                
+                <!-- Кнопка для изменения цвета -->
+                <div class="color-changer" id="changeButtonColor">
+                    Изменить цвет кнопок
+                </div>
+            </form>
+        </div>
+
+        <!-- Новая кнопка для изменения фона -->
+        <div class="background-changer-container">
+            <div class="color-changer" id="changeBackgroundColor">
+                Изменить фон страницы
+            </div>
+        </div>
+    </div>
+
+    <script src="JavaScript.js"></script>
+    
+    <!-- Код игры "Угадай число" из ЛР7 -->
+    <script>
+        'use strict';
+
+        // Функция для игры "Угадай число"
+        function playGuessNumberGame() {
+            const MIN_NUMBER = 1;
+            const MAX_NUMBER = 10; 
+            const MAX_ATTEMPTS = 5; 
+            const secretNumber = Math.floor(Math.random() * (MAX_NUMBER - MIN_NUMBER + 1)) + MIN_NUMBER;
+
+            let attemptsLeft = MAX_ATTEMPTS;
+            let gameWon = false;
+            
+            console.log('Начало игры "Угадай число"');
+            console.log(`Компьютер загадал число от ${MIN_NUMBER} до ${MAX_NUMBER}`);
+            console.log(`У вас ${attemptsLeft} попыток`);
+
+            while (attemptsLeft > 0 && !gameWon) {
+                let userInput = prompt(
+                    `Попытка ${MAX_ATTEMPTS - attemptsLeft + 1}/${MAX_ATTEMPTS}\n` +
+                    `Введите число от ${MIN_NUMBER} до ${MAX_NUMBER}:`
+                );
+
+                if (userInput === null) {
+                    let confirmExit = confirm('Вы уверены, что хотите выйти из игры?');
+                    if (confirmExit) {
+                        alert('Игра завершена. До свидания!');
+                        return; 
+                    } else {
+                        continue; 
+                    }
+                }
+
+                let userGuess = parseInt(userInput);
+                
+                if (isNaN(userGuess)) {
+                    alert('Ошибка! Введите корректное число.');
+                    continue; 
+                }
+
+                if (userGuess < MIN_NUMBER || userGuess > MAX_NUMBER) {
+                    alert(`Ошибка! Число должно быть от ${MIN_NUMBER} до ${MAX_NUMBER}.`);
+                    continue;
+                }
+
+                attemptsLeft--;
+
+                if (userGuess === secretNumber) {
+                    gameWon = true;
+                    alert(`Поздравляем! Вы угадали число ${secretNumber} за ${MAX_ATTEMPTS - attemptsLeft} попыток!`);
+                } else if (attemptsLeft > 0) {
+                    if (userGuess > secretNumber) {
+                        alert(`Слишком большое число! Осталось попыток: ${attemptsLeft}`);
+                    } else {
+                        alert(`Слишком маленькое число! Осталось попыток: ${attemptsLeft}`);
+                    }
+                }
+            }
+
+            // когда попытки закончились
+            if (!gameWon) {
+                alert(`Игра окончена! Загаданное число было: ${secretNumber}`);
+            }
+
+            let playAgain = confirm('Хотите сыграть еще раз?');
+            if (playAgain) {
+                playGuessNumberGame(); 
+            } else {
+                alert('Спасибо за игру! До свидания!');
+            }
+        }
+
+        // Обработчик кнопки "Начать игру"
+        document.getElementById('startGameBtn').addEventListener('click', function() {
+            alert('Добро пожаловать в игру "Угадай число"!\n\nКомпьютер загадает число от 1 до 10.\nУ вас будет 5 попыток, чтобы угадать его.');
+            playGuessNumberGame();
+        });
+    </script>
+</body>
+</html>
